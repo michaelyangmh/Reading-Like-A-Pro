@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReadPro - Master Your Reading Skills</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">📚 ReadPro</h1>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showPage('home')">Home</a></li>
+                <li><a href="#articles" onclick="showPage('articles')">Articles</a></li>
+                <li><a href="#practice" onclick="showPage('practice')">Practice</a></li>
+                <li><a href="#tests" onclick="showPage('tests')">Mock Tests</a></li>
+                <li><a href="#membership" onclick="showPage('membership')">Membership</a></li>
+                <li><a href="#profile" onclick="showPage('profile')" id="profileLink">Profile</a></li>
+                <li><a href="#login" onclick="showPage('login')" id="loginLink">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>Master Your Reading Skills for College & Beyond</h1>
+            <p>Join thousands of high school students preparing for academic success with 10,000+ articles, adaptive practice questions, and mock tests.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="showPage('register')">Get Started Free</button>
+                <button class="btn-secondary" onclick="showPage('membership')">View Plans</button>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h3>📖 10,000+ Articles</h3>
+                <p>Extensive library covering various topics and difficulty levels</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Adaptive Learning</h3>
+                <p>Questions get harder when you succeed, easier when you struggle</p>
+            </div>
+            <div class="feature-card">
+                <h3>📝 10 Mock Tests</h3>
+                <p>Full-length practice tests to simulate real exam conditions</p>
+            </div>
+            <div class="feature-card">
+                <h3>🤖 AI Explanations</h3>
+                <p>Get personalized explanations for every question</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Progress Tracking</h3>
+                <p>Track your goals and monitor your improvement</p>
+            </div>
+            <div class="feature-card">
+                <h3>👨‍🏫 Creator Mode</h3>
+                <p>Special access for content creators and educators</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page">
+        <div class="auth-container">
+            <h2>Welcome Back!</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+            <div class="creator-access">
+                <p>Creator? <a href="#" onclick="showPage('creator-login')">Access Creator Mode</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Page -->
+    <section id="register" class="page">
+        <div class="auth-container">
+            <h2>Create Your Account</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required placeholder="Create password">
+                </div>
+                
+                <div class="goal-setting">
+                    <h3>Set Your Goal</h3>
+                    <div class="form-group">
+                        <label>What do you want to achieve?</label>
+                        <select id="learningGoal" required>
+                            <option value="">Select a goal...</option>
+                            <option value="college">Prepare for College Reading</option>
+                            <option value="advanced">Master Advanced Reading</option>
+                            <option value="sat">SAT/ACT Preparation</option>
+                            <option value="general">General Improvement</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Daily Practice Time</label>
+                        <select id="dailyTime" required>
+                            <option value="15">15 minutes</option>
+                            <option value="30">30 minutes</option>
+                            <option value="60">1 hour</option>
+                            <option value="90">1.5 hours</option>
+                            <option value="120">2 hours</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+        </div>
+    </section>
+
+    <!-- Creator Login Page -->
+    <section id="creator-login" class="page">
+        <div class="auth-container">
+            <h2>Creator Access</h2>
+            <p>Enter your secret code to access creator mode</p>
+            <form id="creatorForm" onsubmit="handleCreatorLogin(event)">
+                <div class="form-group">
+                    <label>Secret Code</label>
+                    <input type="password" id="creatorCode" required placeholder="Enter creator code">
+                </div>
+                <button type="submit" class="btn-primary">Access Creator Mode</button>
+            </form>
+            <p><a href="#" onclick="showPage('login')">Back to Login</a></p>
+        </div>
+    </section>
+
+    <!-- Articles Page -->
+    <section id="articles" class="page">
+        <div class="page-header">
+            <h2>📚 Article Library</h2>
+            <div class="filter-controls">
+                <select id="articleDifficulty" onchange="filterArticles()">
+                    <option value="all">All Levels</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+                <select id="articleCategory" onchange="filterArticles()">
+                    <option value="all">All Categories</option>
+                    <option value="science">Science</option>
+                    <option value="history">History</option>
+                    <option value="literature">Literature</option>
+                    <option value="technology">Technology</option>
+                    <option value="arts">Arts</option>
+                </select>
+            </div>
+        </div>
+        <div id="articlesList" class="articles-grid">
+            <!-- Articles will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Article Reader Page -->
+    <section id="article-reader" class="page">
+        <button class="btn-back" onclick="showPage('articles')">← Back to Articles</button>
+        <div class="article-content">
+            <h2 id="articleTitle"></h2>
+            <div class="article-meta">
+                <span id="articleDifficulty"></span>
+                <span id="articleCategory"></span>
+                <span id="articleWordCount"></span>
+            </div>
+            <div id="articleText"></div>
+            <div class="article-actions">
+                <button class="btn-primary" onclick="startPractice()">Practice Questions</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Page -->
+    <section id="practice" class="page">
+        <div class="page-header">
+            <h2>📝 Reading Practice</h2>
+            <div class="practice-stats">
+                <span>Streak: <strong id="streakDays">0</strong> days</span>
+                <span>Questions Answered: <strong id="totalQuestions">0</strong></span>
+                <span>Accuracy: <strong id="accuracyRate">0%</strong></span>
+            </div>
+        </div>
+        
+        <div id="practiceArea">
+            <div id="noArticleMessage" class="message-box">
+                <p>Select an article from the library to start practicing!</p>
+                <button class="btn-primary" onclick="showPage('articles')">Browse Articles</button>
+            </div>
+            
+            <div id="questionArea" style="display:none;">
+                <div class="question-progress">
+                    <span>Question <span id="currentQNum">1</span> of <span id="totalQNum">5</span></span>
+                    <span class="difficulty-badge" id="questionDifficulty">Medium</span>
+                </div>
+                
+                <div class="reading-passage">
+                    <h4>Reading Passage</h4>
+                    <p id="practicePassage"></p>
+                </div>
+                
+                <div class="question-content">
+                    <h4 id="questionText"></h4>
+                    <div id="answerOptions" class="answer-options">
+                        <!-- Options will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="practice-controls">
+                    <button class="btn-secondary" id="explanationBtn" onclick="showExplanation()" style="display:none;">
+                        💡 Get Explanation
+                    </button>
+                    <button class="btn-primary" id="aiExplainBtn" onclick="showAIExplanation()" style="display:none;">
+                        🤖 AI Explain (Diamond+)
+                    </button>
+                    <button class="btn-primary" id="nextQBtn" onclick="nextQuestion()" style="display:none;">
+                        Next Question
+                    </button>
+                </div>
+                
+                <div id="explanationArea" class="explanation-box" style="display:none;">
+                    <h4>💡 Explanation</h4>
+                    <p id="explanationText"></p>
+                    <button class="btn-close" onclick="hideExplanation()">Close</button>
+                </div>
+                
+                <div id="aiExplanationArea" class="explanation-box ai-box" style="display:none;">
+                    <h4>🤖 AI Explanation</h4>
+                    <p id="aiExplanationText">Loading AI explanation...</p>
+                    <button class="btn-close" onclick="hideAIExplanation()">Close</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tests Page -->
+    <section id="tests" class="page">
+        <div class="page-header">
+            <h2>📋 Mock Tests</h2>
+            <p>Test your reading skills with full-length practice tests</p>
+        </div>
+        
+        <div class="tests-grid">
+            <div class="test-card locked" data-test="1">
+                <h3>Mock Test 1</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(1)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="2">
+                <h3>Mock Test 2</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(2)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="3">
+                <h3>Mock Test 3</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(3)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="4">
+                <h3>Mock Test 4</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(4)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="5">
+                <h3>Mock Test 5</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(5)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="6">
+                <h3>Mock Test 6</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(6)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="7">
+                <h3>Mock Test 7</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(7)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="8">
+                <h3>Mock Test 8</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(8)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="9">
+                <h3>Mock Test 9</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(9)">Locked</button>
+            </div>
+            <div class="test-card locked" data-test="10">
+                <h3>Mock Test 10</h3>
+                <p>25 questions - 45 minutes</p>
+                <span class="lock-icon">🔒</span>
+                <button class="btn-locked" onclick="checkTestAccess(10)">Locked</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Taking Page -->
+    <section id="test-taking" class="page">
+        <div class="test-header">
+            <h2 id="testTitle">Mock Test 1</h2>
+            <div class="test-timer">
+                <span>Time Remaining: </span>
+                <span id="timerDisplay">45:00</span>
+            </div>
+        </div>
+        
+        <div class="test-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="testProgress"></div>
+            </div>
+            <span id="testProgressText">Question 1 of 25</span>
+        </div>
+        
+        <div class="test-content">
+            <div class="test-question">
+                <div class="reading-passage">
+                    <h4>Reading Passage</h4>
+                    <p id="testPassage"></p>
+                </div>
+                
+                <div class="question-content">
+                    <h4 id="testQuestionText"></h4>
+                    <div id="testAnswerOptions" class="answer-options"></div>
+                </div>
+            </div>
+            
+            <div class="test-navigation">
+                <button class="btn-secondary" onclick="prevTestQuestion()">Previous</button>
+                <button class="btn-primary" onclick="nextTestQuestion()">Next</button>
+                <button class="btn-submit" onclick="submitTest()">Submit Test</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Page -->
+    <section id="membership" class="page">
+        <div class="page-header">
+            <h2>💎 Membership Plans</h2>
+            <p>Choose the plan that fits your learning goals</p>
+        </div>
+        
+        <div class="plans-grid">
+            <div class="plan-card">
+                <h3>📖 Regular</h3>
+                <div class="price">Free</div>
+                <ul class="plan-features">
+                    <li>✅ 1 article per day</li>
+                    <li>✅ Basic practice questions</li>
+                    <li>❌ Mock tests locked</li>
+                    <li>❌ AI explanations locked</li>
+                    <li>❌ No progress analytics</li>
+                </ul>
+                <button class="btn-plan" onclick="selectPlan('regular')">Current Plan</button>
+            </div>
+            
+            <div class="plan-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <h3>🥇 Gold</h3>
+                <div class="price">$4.99<span> (permanent)</span></div>
+                <ul class="plan-features">
+                    <li>✅ Unlimited articles per day</li>
+                    <li>✅ Advanced practice questions</li>
+                    <li>✅ 5 Mock tests</li>
+                    <li>❌ AI explanations locked</li>
+                    <li>✅ Progress analytics</li>
+                    <li>✅ Permanent access</li>
+                </ul>
+                <button class="btn-plan" onclick="selectPlan('gold')">Upgrade to Gold</button>
+            </div>
+            
+            <div class="plan-card premium">
+                <h3>💎 Diamond</h3>
+                <div class="price">$10.00<span> (permanent)</span></div>
+                <ul class="plan-features">
+                    <li>✅ Unlimited articles per day</li>
+                    <li>✅ All practice questions</li>
+                    <li>✅ All 10 Mock tests</li>
+                    <li>✅ AI explanations included</li>
+                    <li>✅ Full progress analytics</li>
+                    <li>✅ Permanent access</li>
+                </ul>
+                <button class="btn-plan" onclick="selectPlan('diamond')">Get Diamond</button>
+            </div>
+        </div>
+        
+        <div class="creator-info">
+            <h3>👨‍🏫 For Educators & Creators</h3>
+            <p>Have a code? <a href="#" onclick="showPage('creator-login')">Enter it here</a>.</p>
+        </div>
+    </section>
+
+    <!-- Payment Page -->
+    <section id="payment" class="page">
+        <div class="payment-container">
+            <h2>💳 Complete Your Purchase</h2>
+            <div class="payment-summary">
+                <h3>Order Summary</h3>
+                <p>Plan: <strong id="paymentPlan">Gold</strong></p>
+                <p>Price: <strong id="paymentPrice">$4.99</strong></p>
+            </div>
+            
+            <!-- PayPal Payment Section -->
+            <div class="paypal-section">
+                <h3>Pay with PayPal</h3>
+                <p>You'll be redirected to PayPal to complete your secure payment.</p>
+                <button type="button" class="btn-paypal" onclick="payWithPayPal()">
+                    <img src="https://www.paypalobjects.com/webstatic/en_US/i/buttons/pp-acceptance-medium.png" alt="Pay with PayPal" />
+                </button>
+            </div>
+            
+            <div class="divider">
+                <span>OR pay with card</span>
+            </div>
+            
+            <form id="paymentForm" onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNumber" required placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Security Code (CVV)</label>
+                        <input type="text" id="cardCvv" required placeholder="123" maxlength="4">
+                    </div>
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="cardExpiry" required placeholder="MM/YY" maxlength="5">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" required placeholder="John Doe">
+                </div>
+                
+                <div class="payment-methods">
+                    <p>Accepted: Visa, Mastercard</p>
+                </div>
+                
+                <button type="submit" class="btn-primary btn-pay">Pay Now</button>
+            </form>
+            
+            <div id="paymentResult" class="payment-result" style="display:none;">
+                <!-- Payment result will be shown here -->
+            </div>
+            
+            <button class="btn-back" onclick="showPage('membership')">← Back to Plans</button>
+        </div>
+    </section>
+
+    <!-- Profile Page -->
+    <section id="profile" class="page">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <div class="profile-info">
+                    <h2 id="profileName">User Name</h2>
+                    <p id="profileEmail">user@email.com</p>
+                    <span class="membership-badge" id="profileMembership">Regular</span>
+                </div>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <h3>📅 Day Streak</h3>
+                    <p class="stat-value" id="statStreak">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>📚 Articles Read</h3>
+                    <p class="stat-value" id="statArticles">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>✅ Questions Answered</h3>
+                    <p class="stat-value" id="statQuestions">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🎯 Accuracy</h3>
+                    <p class="stat-value" id="statAccuracy">0%</p>
+                </div>
+            </div>
+            
+            <div class="profile-goals">
+                <h3>🎯 Your Goals</h3>
+                <p>Goal: <span id="profileGoal">College Preparation</span></p>
+                <p>Daily Time: <span id="profileTime">30 minutes</span></p>
+                <button class="btn-secondary" onclick="showPage('edit-goals')">Edit Goals</button>
+            </div>
+            
+            <div class="profile-actions" id="profileActions">
+                <button class="btn-secondary" onclick="showPage('membership')">Manage Membership</button>
+                <button class="btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Goals Page -->
+    <section id="edit-goals" class="page">
+        <div class="auth-container">
+            <h2>Update Your Goals</h2>
+            <form id="editGoalsForm" onsubmit="updateGoals(event)">
+                <div class="form-group">
+                    <label>Learning Goal</label>
+                    <select id="editGoal" required>
+                        <option value="college">Prepare for College Reading</option>
+                        <option value="advanced">Master Advanced Reading</option>
+                        <option value="sat">SAT/ACT Preparation</option>
+                        <option value="general">General Improvement</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Daily Practice Time</label>
+                    <select id="editTime" required>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="90">1.5 hours</option>
+                        <option value="120">2 hours</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Changes</button>
+                <button type="button" class="btn-secondary" onclick="showPage('profile')">Cancel</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="auth-container">
+            <h2>📧 Contact Us</h2>
+            <p>Interested in custom plans or have questions? Send us a message!</p>
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="contactName" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="contactEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contactMessage" required placeholder="Tell us about your needs..." rows="5"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Send Message</button>
+                <button type="button" class="btn-secondary" onclick="showPage('membership')">Back</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Creator Dashboard Page -->
+    <section id="creator-dashboard" class="page">
+        <div class="page-header">
+            <h2>👨‍🏫 Creator Dashboard</h2>
+            <p>Manage your ReadPro content and view analytics</p>
+        </div>
+        
+        <div class="creator-stats">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p class="stat-value" id="totalUsers">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Gold Members</h3>
+                <p class="stat-value" id="goldMembers">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Diamond Members</h3>
+                <p class="stat-value" id="diamondMembers">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>💰 Total Earned</h3>
+                <p class="stat-value" id="totalEarned">$0.00</p>
+            </div>
+        </div>
+        
+        <div class="creator-section">
+            <h3>📋 All Registered Users</h3>
+            <div id="allUsersList" class="users-list">
+                <!-- Users will be loaded here -->
+            </div>
+        </div>
+        
+        <div class="creator-section">
+            <h3>🔑 Your Creator Code</h3>
+            <p>Share this code with people you want to give creator access:</p>
+            <div class="code-display">
+                <input type="text" id="creatorCodeDisplay" value="michael0308" readonly>
+                <button class="btn-secondary" onclick="copyCreatorCode()">Copy Code</button>
+            </div>
+            <p class="code-note">⚠️ Keep this code private! Only share with people you trust.</p>
+        </div>
+        
+        <div class="creator-section">
+            <h3>📤 Share Access</h3>
+            <p>Send this link to people you want to invite:</p>
+            <div class="invite-link">
+                <input type="text" id="inviteLink" readonly>
+                <button class="btn-secondary" onclick="copyInviteLink()">Copy Link</button>
+            </div>
+        </div>
+        
+        <div class="creator-actions">
+            <button class="btn-secondary" onclick="showPage('profile')">Back to Profile</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 ReadPro - Master Your Reading Skills</p>
+            <p>Designed for high school students preparing for college and beyond</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
